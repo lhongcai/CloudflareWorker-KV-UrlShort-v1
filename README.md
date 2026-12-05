@@ -1,4 +1,4 @@
-# 简约短链接生成器
+# 简短分享
 
 
 一个基于 Cloudflare Workers 和 KV 存储的短链接生成服务。
@@ -16,7 +16,7 @@
 
 ## 部署步骤
 
-### 1. 准备工作
+### 准备工作（2026版Cloudflave worker部署教程,手把手教）
 
 - 注册 [Cloudflare](https://dash.cloudflare.com) 账号
 -------
@@ -41,19 +41,10 @@
 ![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/bind_KV.webp)
 
 
-## 预览图
-
+- 访问你的 Worker URL (例如: `https://url-shortener.你的用户名.workers.dev/short`)
+ *预览图*
 ![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/urlshort-v1-1.webp)
 
-## 使用说明
-
-1. 访问你的 Worker URL (例如: `https://url-shortener.你的用户名.workers.dev/short`)
-3. 输入需要缩短的链接
-4. (可选) 设置:
-   - 自定义短链接
-   - 有效期
-   - 修改密码
-5. 点击生成按钮获取短链接
 
 **不建议直接用分配的Worker URL，因为kV常常被刷爆**
 - 在`域`页中关闭`Worker URL` 和`+ 添加域名`
@@ -64,13 +55,30 @@
 - 直接访问`http://short.你的主域名`
 ![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/urlshort-v1-2.webp)
 不是能用的主页面！需要加上路径`/short`
-![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/urlshort-v1-1.webp)
+![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/urlshort-v1.webp)
 
 如果在主页直接能用，就进入`</>编辑代码`中
 第2行的`const ADMIN_PATH = "/short";`中short删掉
 第12行的`const STATICHTML = "https://lhongcai.github.io/CloudflareWorker-KV-UrlShort-v1/blob/main/404.html";`注释掉，行头加`//`
 ![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/modify_code.webp)
 
+### 步骤总结：
+
+1. 创建KV
+2. 粘贴work.js代码
+3. 绑定KV
+4. 绑定域名
+
+
+## 使用说明
+
+1. 访问你的 Worker URL (例如: `https://url-shortener.你的用户名.workers.dev/short`)
+3. 输入需要缩短的链接
+4. (可选) 设置:
+   - 自定义短链接
+   - 有效期
+   - 修改密码
+5. 点击生成按钮获取短链接
 
 ## API接口
 
