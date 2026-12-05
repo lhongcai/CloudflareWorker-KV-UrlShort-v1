@@ -52,10 +52,10 @@
 ![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/connect_domain_name.webp)
 ![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/subdomain.webp)
 
-- 直接访问`http://short.你的主域名`
-![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/urlshort-v1-2.webp)
+- 直接访问`http://short.你的主域名`(但不能直接使用)
+![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/urlshort-v1-2.webp)  
 不是能用的主页面！需要加上路径`/short`
-![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/urlshort-v1.webp)
+![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/urlshort-v1.webp)  
 
 如果在主页直接能用，就进入`</>编辑代码`中  
 第2行的`const ADMIN_PATH = "/short";`中short删掉  
