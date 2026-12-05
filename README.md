@@ -20,16 +20,25 @@
 
 - 注册 [Cloudflare](https://dash.cloudflare.com) 账号
 -------
-- 去Workers KV中创建一个命名空间
-![image](https://github.com/user-attachments/assets/eb761e5d-bdfa-4ef6-8c8f-d347bd27daed)
+- 去`存储和数据库`下的`Workers KV`中创建一个命名空间
+![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/create_KV.webp)
 
-- 去Worker的设置选选项卡中绑定KV 命名空间
+- 去`计算`下的`Worker和Pages`中`创建应用程序`--`从Hello World!开始`
+![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/create_worker.webp)
 
-- 其中变量名称填写`URL_SHORT_KV`, KV 命名空间填写你刚刚创建的命名空间
+- `创建应用`--`部署`
+![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/create_app.webp)
 
-![image](https://github.com/user-attachments/assets/68db428a-c3af-42f7-90fc-43ba91f9cc7b)
+- 自动进入`概述`中，点击右上角的`</>编辑代码`
+![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/edit_code.webp)
 
-复制本项目中的[index.js](/index.js)的代码到Cloudflare Worker 点击保存并部署
+- 复制本项目中的[index.js](/index.js)的代码到Cloudflare Worker 点击`部署`
+![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/deploy.webp)
+
+- 在`设置`页中`+ 添加绑定`进入，选择`KV命名空间`--中变量名称填写`shortlink`, KV 命名空间填写你刚刚创建的命名空间
+![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/settings_add_binding.webp)
+![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/add_binding.webp)
+![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/bind_KV.webp)
 
 
 ## 预览图
@@ -38,19 +47,31 @@
 
 ## 使用说明
 
-1. 访问你的 Worker URL (例如: `https://url-shortener.你的用户名.workers.dev`)
+1. 访问你的 Worker URL (例如: `https://url-shortener.你的用户名.workers.dev/short`)
 2. 输入需要缩短的链接
 3. (可选) 设置:
    - 自定义短链接
    - 有效期
-   - 访问密码
-   - 最大访问次数
+   - 修改密码
 4. 点击生成按钮获取短链接
+
+**不建议直接用分配的Worker URL，因为kV常常被刷爆**
+- 在`域`页中关闭`Worker URL` 和`+ 添加域名`
+![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/add_domain_name.webp)
+![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/connect_domain_name.webp)
+![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/subdomain.webp)
+
+- 访问到`http://short.你的主域名/short`
+
+
+
+
+
 
 ## API接口
 
 ```
-domain_name="域名" # 你部署的Worker URL
+domain_name="域名" # 你的子域名，比如：short.123.xyz
 long_url="" # 自定义内容
 short_code="" # 短链接
 password="" # 修改密码
