@@ -43,17 +43,17 @@
 
 ## 预览图
 
-![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/urlshort-v1.webp)
+![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/urlshort-v1-1.webp)
 
 ## 使用说明
 
 1. 访问你的 Worker URL (例如: `https://url-shortener.你的用户名.workers.dev/short`)
-2. 输入需要缩短的链接
-3. (可选) 设置:
+3. 输入需要缩短的链接
+4. (可选) 设置:
    - 自定义短链接
    - 有效期
    - 修改密码
-4. 点击生成按钮获取短链接
+5. 点击生成按钮获取短链接
 
 **不建议直接用分配的Worker URL，因为kV常常被刷爆**
 - 在`域`页中关闭`Worker URL` 和`+ 添加域名`
@@ -61,14 +61,20 @@
 ![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/connect_domain_name.webp)
 ![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/subdomain.webp)
 
-- 访问到`http://short.你的主域名/short`
+- 直接访问`http://short.你的主域名`
+![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/urlshort-v1-2.webp)
+不是能用的主页面！需要加上路径`/short`
+![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/urlshort-v1-1.webp)
 
-
-
-
+如果在主页直接能用，就进入`</>编辑代码`中
+第2行的`const ADMIN_PATH = "/short";`中short删掉
+第12行的`const STATICHTML = "https://lhongcai.github.io/CloudflareWorker-KV-UrlShort-v1/blob/main/404.html";`注释掉，行头加`//`
+![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/modify_code.webp)
 
 
 ## API接口
+
+本项目基于`https://github.com/lmq8267/CloudflareWorker-KV-UrlShort`，为了兼容项目`https://github.com/lmq8267/short-url-go`和项目`https://github.com/lmq8267/short-url-go`的API而修改
 
 ```
 domain_name="域名" # 你的子域名，比如：short.123.xyz
@@ -84,12 +90,12 @@ curl  -Lk "${domain_name}/api" -X POST -d '{
       "password": "'"${password}"'"
 }'
 ```
-其中 longUrl 表示 长链接或者文本内容
-shortCode 表示 后缀
-type 表示功能 link是链接 text是文本 html是网页
-expiration 表示有效期（分钟） 整数，留空表示永久有效
-burn_after_reading 表示是否启用阅后即焚 false关闭 true开启
-password 表示后缀密码，下次更新这个后缀的内容需要使用相同的密码才能更新
+其中 `longUrl` 表示 长链接或者文本内容
+`shortCode` 表示 后缀
+`type` 表示功能 link是链接 text是文本 html是网页
+`expiration` 表示有效期（分钟） 整数，留空表示永久有效
+`burn_after_reading` 表示是否启用阅后即焚 false关闭 true开启
+`password` 表示后缀密码，下次更新这个后缀的内容需要使用相同的密码才能更新
 
 **配合natmap使用，来提交大内网web服务的访问http地址！**
 
