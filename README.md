@@ -57,9 +57,9 @@
 不是能用的主页面！需要加上路径`/short`
 ![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/urlshort-v1.webp)
 
-如果在主页直接能用，就进入`</>编辑代码`中
-第2行的`const ADMIN_PATH = "/short";`中short删掉
-第12行的`const STATICHTML = "https://lhongcai.github.io/CloudflareWorker-KV-UrlShort-v1/blob/main/404.html";`注释掉，行头加`//`
+如果在主页直接能用，就进入`</>编辑代码`中  
+第2行的`const ADMIN_PATH = "/short";`中short删掉  
+第12行的`const STATICHTML = "https://lhongcai.github.io/CloudflareWorker-KV-UrlShort-v1/blob/main/404.html";`注释掉，行头加`//`  
 ![image](https://github.com/lhongcai/CloudflareWorker-KV-UrlShort-v1/blob/main/modify_code.webp)
 
 ### 步骤总结：
@@ -99,11 +99,11 @@ curl  -Lk "${domain_name}/api" -X POST -d '{
 }'
 ```
 其中 `longUrl` 表示 长链接或者文本内容
-`shortCode` 表示 后缀
-`type` 表示功能 link是链接 text是文本 html是网页
-`expiration` 表示有效期（分钟） 整数，留空表示永久有效
-`burn_after_reading` 表示是否启用阅后即焚 false关闭 true开启
-`password` 表示后缀密码，下次更新这个后缀的内容需要使用相同的密码才能更新
+- `shortCode` 表示 后缀
+- `type` 表示功能 link是链接 text是文本 html是网页
+- `expiration` 表示有效期（分钟） 整数，留空表示永久有效
+- `burn_after_reading` 表示是否启用阅后即焚 false关闭 true开启
+- `password` 表示后缀密码，下次更新这个后缀的内容需要使用相同的密码才能更新
 
 **配合natmap使用，来提交大内网web服务的访问http地址！**
 
